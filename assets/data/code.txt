@@ -1,0 +1,116 @@
+/**
+ * rajlaxmi.dev — backend core
+ * author: Rajlaxmi Singh <rajlaxmi.rm2@gmail.com>
+ * stack:  node · express · postgres · redis · socket.io
+ */
+
+import express from "express";
+import crypto from "node:crypto";
+import { sequelize, Payment, Member } from "./models/index.js";
+import { redis } from "./lib/redis.js";
+import { io } from "./lib/socket.js";
+
+const app = express();
+app.use(express.json({ verify: (req, _res, buf) => { req.rawBody = buf; } }));
+
+// ─── RBAC: least privilege, every route ─────────────────────────────
+const can = (...roles) => (req, res, next) => {
+  if (!req.user) return res.status(401).json({ error: "unauthenticated" });
+  if (!roles.includes(req.user.role)) {
+    return res.status(403).json({ error: "forbidden" });
+  }
+  next();
+};
+
+// object-level auth: trainers only see THEIR clients
+const ownsClient = async (req, res, next) => {
+  const client = await Member.findByPk(req.params.clientId);
+  if (!client || client.trainerId !== req.user.id) {
+    return res.status(404).json({ error: "not found" });
+  }
+  req.client = client;
+  next();
+};
+
+app.get("/api/trainer/clients/:clientId", can("trainer"), ownsClient,
+  (req, res) => res.json(req.client));
+
+// ─── Cache-aside: -25% DB load on hot reads ─────────────────────────
+async function cached(key, ttl, loader) {
+  const hit = await redis.get(key);
+  if (hit) return JSON.parse(hit);
+  const fresh = await loader();
+  await redis.set(key, JSON.stringify(fresh), "EX", ttl);
+  return fresh;
+}
+
+app.get("/api/stores/:id", async (req, res) => {
+  const store = await cached(`store:${req.params.id}`, 300,
+    () => Store.findByPk(req.params.id));
+  res.json(store);
+});
+
+// ─── Cashfree webhook: signed + idempotent ──────────────────────────
+function verifySignature(req) {
+  const ts = req.headers["x-webhook-timestamp"];
+  const sig = req.headers["x-webhook-signature"];
+  const expected = crypto
+    .createHmac("sha256", process.env.CASHFREE_SECRET)
+    .update(ts + req.rawBody)
+    .digest("base64");
+  return crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected));
+}
+
+app.post("/webhooks/cashfree", async (req, res) => {
+  if (!verifySignature(req)) return res.sendStatus(401);
+
+  const { order_id, payment_status, cf_payment_id } = req.body.data;
+
+  // idempotency: same event twice → recorded once
+  const fresh = await redis.set(`evt:${cf_payment_id}`, 1, "NX", "EX", 86400);
+  if (!fresh) return res.sendStatus(200);
+
+  await sequelize.transaction(async (t) => {
+    const payment = await Payment.findOne({
+      where: { orderId: order_id }, lock: t.LOCK.UPDATE, transaction: t,
+    });
+    if (payment.status === "PAID") return;
+    await payment.update({ status: payment_status }, { transaction: t });
+    if (payment_status === "SUCCESS") {
+      await Member.increment("validDays", {
+        by: payment.planDays, where: { id: payment.memberId }, transaction: t,
+      });
+    }
+  });
+
+  io.to(`member:${req.body.data.customer_id}`).emit("payment:updated");
+  res.sendStatus(200);
+});
+
+// ─── FitConsole: reconcile payments nightly ─────────────────────────
+import cron from "node-cron";
+
+cron.schedule("30 2 * * *", async () => {
+  const pending = await Payment.findAll({ where: { status: "PENDING" } });
+  for (const p of pending) {
+    const remote = await cashfree.getOrder(p.orderId);
+    if (remote.order_status !== p.status) {
+      await p.update({ status: remote.order_status });
+      console.log(`[reconcile] ${p.orderId} → ${remote.order_status}`);
+    }
+  }
+});
+
+// ─── Real-time: polling → WebSockets (<100ms) ───────────────────────
+io.on("connection", (socket) => {
+  const { userId } = socket.handshake.auth;
+  socket.join(`member:${userId}`);
+  socket.on("cart:update", async (cart) => {
+    await redis.hset(`cart:${userId}`, cart);
+    socket.emit("cart:synced", { at: Date.now() });
+  });
+});
+
+app.listen(process.env.PORT ?? 3000, () => {
+  console.log("✔ api ready — no 2 AM pages tonight");
+});

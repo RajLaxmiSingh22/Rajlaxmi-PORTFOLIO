@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rajlaxmi Singh — Backend Software Engineer (Node.js, PostgreSQL)</title>
+  <meta name="description" content="Backend engineer building scalable REST APIs, secure auth and real-time features with Node.js, Express, PostgreSQL, MongoDB and Redis.">
+  <link rel="canonical" href="https://rajlaxmisingh22.github.io/Rajlaxmi-PORTFOLIO/">
+  <meta property="og:title" content="Rajlaxmi Singh · Backend Software Engineer">
+  <meta property="og:description" content="APIs that don't break at 2 AM. Node.js · Express · PostgreSQL · Redis · Socket.io">
+  <meta property="og:image" content="assets/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Rajlaxmi Singh","jobTitle":"Backend Software Engineer","email":"mailto:rajlaxmi.rm2@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Chandigarh","addressCountry":"IN"},"alumniOf":"Kurukshetra University","knowsAbout":["Node.js","Express.js","PostgreSQL","MongoDB","Redis","REST APIs","WebSockets","System Design"],"sameAs":["https://github.com/RajLaxmiSingh22","https://www.linkedin.com/in/raj-laxmi-singh-4965b7232","https://twitter.com/rm_here55","https://www.behance.net/rajlaxmisingh1"]}
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <div id="boot" class="boot-screen" aria-label="Boot sequence" aria-live="polite">
+    <div class="boot-output"></div>
+    <button id="skipBoot" class="skip-boot" type="button">Skip ↵</button>
+  </div>
+
+  <header class="site-header" id="top">
+    <nav class="nav shell" aria-label="Main navigation">
+      <a class="nav-logo" href="#top">~/rajlaxmi<span class="cursor">▌</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">about</a><a href="#experience">experience</a><a href="#projects">projects</a><a href="#skills">skills</a><a href="#contact">contact</a>
+        <a class="nav-resume" href="resume.html">resume →</a>
+        <button class="theme-toggle" type="button" aria-label="Toggle theme">◐</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas id="matrix" class="matrix" aria-hidden="true"></canvas>
+      <div class="hero-layout shell">
+        <div class="hero-copy">
+          <p class="hero-eyebrow"><span aria-hidden="true">~/</span> Backend engineering · Chandigarh, India</p>
+          <h1 id="hero-title">Rajlaxmi Singh</h1>
+          <p class="hero-role">Backend Software Engineer</p>
+          <p class="hero-summary">I build dependable APIs and backend systems—from secure authentication and payments to caching and real-time updates.</p>
+          <span class="status-chip">● Open to backend / full-stack roles</span>
+          <p class="stack-line">Node.js · Express.js · PostgreSQL · MongoDB · React</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="resume.html">View Resume <span aria-hidden="true">↓</span></a>
+            <a class="btn btn-secondary" href="#contact">Contact Me <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="hero-proof" aria-label="Career highlights">
+            <span><strong>35%</strong> faster queries</span>
+            <span><strong>25%</strong> lower DB load</span>
+            <span><strong>&lt;100ms</strong> real-time updates</span>
+          </div>
+          <div class="hero-socials">
+            <a class="icon-link" href="#" data-github aria-label="GitHub" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a class="icon-link" href="#" data-linkedin aria-label="LinkedIn" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+            <a class="icon-link" href="mailto:rajlaxmi.rm2@gmail.com" aria-label="Email Rajlaxmi">Email ↗</a>
+          </div>
+        </div>
+        <aside class="terminal hero-terminal" aria-label="Interactive backend code preview">
+          <div class="terminal-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>rajlaxmi@portfolio: ~/backend</span></div>
+          <div class="terminal-body">
+            <p class="typing-hint">// a glimpse of the backend work</p>
+            <pre id="typingArea" class="typing-area" aria-hidden="true"></pre>
+            <button id="tapHack" class="tap-hack" type="button">Tap to reveal more code</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about" class="section" aria-labelledby="about-title"><div class="shell">
+      <p class="section-index">// 01</p><h2 id="about-title" class="section-command">$ whoami</h2>
+      <div id="aboutContent"></div>
+    </div></section>
+
+    <section id="experience" class="section" aria-labelledby="experience-title"><div class="shell">
+      <p class="section-index">// 02</p><h2 id="experience-title" class="section-command">$ git log --career</h2>
+      <p class="section-intro">// commits that shipped to production</p><div id="experienceTimeline"></div>
+    </div></section>
+
+    <section id="projects" class="section" aria-labelledby="projects-title"><div class="shell">
+      <p class="section-index">// 03</p><h2 id="projects-title" class="section-command">$ ls ./projects</h2>
+      <p class="section-intro">// things I built, broke and fixed</p><div id="projectsGrid"></div>
+    </div></section>
+
+    <section id="skills" class="section" aria-labelledby="skills-title"><div class="shell">
+      <p class="section-index">// 04</p><h2 id="skills-title" class="section-command">$ npm ls --depth=0</h2>
+      <p class="section-intro">// dependencies I bring to your team</p>
+      <div id="skillsContent" aria-live="polite"></div>
+    </div></section>
+
+    <section id="education" class="section" aria-labelledby="education-title"><div class="shell">
+      <p class="section-index">// 05</p><h2 id="education-title" class="section-command">$ cat education.log</h2>
+      <div id="educationContent"></div>
+    </div></section>
+
+    <section id="contact" class="section" aria-labelledby="contact-title"><div class="shell">
+      <p class="section-index">// 06</p><h2 id="contact-title" class="section-command">$ ./contact.sh</h2>
+      <h3 class="contact-heading">Let's build something reliable.</h3>
+      <p class="contact-sub">Hiring for a backend or full-stack role, or have a project in mind? My inbox is open.</p>
+      <div class="contact-layout">
+        <form id="contactForm" class="contact-form" novalidate>
+          <input type="text" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label>Name<input name="name" autocomplete="name" required></label><span class="field-error" data-error="name"></span>
+          <label>Email<input name="email" type="email" autocomplete="email" required></label><span class="field-error" data-error="email"></span>
+          <label>What's this about?<select name="subject"><option>Job opportunity</option><option>Freelance project</option><option>Collaboration</option><option>Just saying hi</option></select></label>
+          <label>Message<textarea name="message" rows="5" placeholder="Tell me about the role or project…" minlength="20" required></textarea></label><span class="field-error" data-error="message"></span>
+          <button class="btn btn-primary submit-btn" type="submit">Send message ↵</button>
+          <p id="formStatus" class="form-status" role="status"></p>
+        </form>
+        <aside class="direct-options">
+          <p class="availability">● Currently open to backend / full-stack roles</p>
+          <p>Email</p><div class="copy-row"><a href="mailto:rajlaxmi.rm2@gmail.com">rajlaxmi.rm2@gmail.com</a><button type="button" class="copy-email">Copy</button></div>
+          <a class="direct-link" href="https://mail.google.com/mail/?view=cm&to=rajlaxmi.rm2@gmail.com&su=Hello%20Rajlaxmi" target="_blank" rel="noopener noreferrer">Open in Gmail ↗</a>
+          <a class="direct-link" data-linkedin href="#" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a class="direct-link" data-github href="#" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        </aside>
+      </div>
+    </div></section>
+  </main>
+
+  <footer class="footer"><div class="shell footer-inner">
+    <p>© 2026 Rajlaxmi Singh — built with HTML, CSS & too much chai ☕</p>
+    <div><a data-github href="#" target="_blank" rel="noopener noreferrer">GitHub</a> · <a data-linkedin href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+    <a href="#top">back to top ↑</a>
+  </div></footer>
+
+  <button id="paletteButton" class="palette-button" type="button" aria-label="Open command palette">&gt;_</button>
+  <div id="palette" class="palette" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
+    <div class="palette-window"><div class="palette-output" aria-live="polite"></div><div class="palette-input-row"><span>rajlaxmi@portfolio:~$</span><input id="paletteInput" autocomplete="off" aria-label="Terminal command"></div></div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/typer.js"></script>
+  <script type="module" src="assets/js/terminal.js"></script>
+  <script type="module" src="assets/js/contact.js"></script>
+</body>
+</html>
