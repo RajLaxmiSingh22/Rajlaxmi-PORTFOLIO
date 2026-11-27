@@ -28,8 +28,7 @@ Never commit `.env` or publish SMTP credentials.
 ## Update portfolio content
 
 - Edit career details, skills, projects, and links in `assets/data/profile.js`.
-- The HTML resume is generated from `assets/data/profile.js`.
-- The source PDF is excluded until an updated copy with the new contact email is available.
+- The HTML resume is generated from `assets/data/profile.js`; keep `rajlaxmi_resume.pdf` updated with the same details and contact email.
 - Keep `index.html`, `robots.txt`, and `sitemap.xml` in sync if the public URL changes.
 
 ## Deploy

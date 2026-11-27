@@ -10,18 +10,32 @@
 </head>
 <body>
   <a class="skip-link" href="#resumeMain">Skip to content</a>
-  <header class="site-header"><nav class="nav shell" aria-label="Resume navigation">
+  <header class="site-header"><nav class="nav shell" aria-label="Main navigation">
     <a class="nav-logo" href="index.html">~/rajlaxmi<span class="cursor">▌</span></a>
-    <div class="resume-nav"><a href="index.html#about">about</a><a href="index.html#projects">projects</a><a class="nav-resume" href="resume.html">resume.pdf ↓</a></div>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html#about">about</a><a href="index.html#experience">experience</a><a href="index.html#projects">projects</a><a href="index.html#skills">skills</a><a href="index.html#contact">contact</a>
+      <a class="nav-resume" href="resume.html">resume.pdf ↓</a><button class="theme-toggle" type="button" aria-label="Toggle theme">◐</button>
+    </div>
   </nav></header>
   <main id="resumeMain" class="resume-page shell">
     <h1>$ open resume.pdf</h1>
-    <div class="resume-actions">
+    <div class="resume-actions" aria-label="Resume actions">
+      <a class="btn btn-primary" href="rajlaxmi_resume.pdf" download>Download PDF ↓</a>
       <button class="btn btn-secondary" type="button" id="printResume">Print 🖨</button>
+      <a class="btn btn-secondary" href="rajlaxmi_resume.pdf" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a>
       <button class="btn btn-secondary" type="button" id="copyEmail">Copy email</button>
     </div>
     <p class="updated">last updated: Nov 2026</p>
     <article id="resumeDocument" class="resume-document"></article>
+    <section class="resume-pdf-preview" aria-labelledby="pdfPreviewTitle">
+      <h2 id="pdfPreviewTitle">PDF preview</h2>
+      <object data="rajlaxmi_resume.pdf" type="application/pdf" aria-label="Resume PDF preview">
+        <iframe src="rajlaxmi_resume.pdf" title="Resume PDF preview">
+          <p>PDF preview is unavailable. <a href="rajlaxmi_resume.pdf" download>Download the resume PDF</a>.</p>
+        </iframe>
+      </object>
+    </section>
   </main>
   <script type="module" src="assets/js/resume.js"></script>
 </body>

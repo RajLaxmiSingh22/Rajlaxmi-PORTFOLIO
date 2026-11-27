@@ -1,4 +1,7 @@
 import { profile } from "../data/profile.js";
+import { initNavigation } from "./navigation.js";
+initNavigation();
+
 const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;" }[char]));
 document.querySelector("#resumeDocument").innerHTML = `
   <h2>${profile.name}</h2><p class="role-line">${profile.role} | ${escapeHTML(profile.stackLine)}</p>
