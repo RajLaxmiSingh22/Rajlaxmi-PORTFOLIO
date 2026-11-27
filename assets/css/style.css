@@ -92,3 +92,8 @@ body.light .code-comment{color:#526657}
 .hero-terminal .tap-hack[hidden]{display:none!important}
 @media(max-width:768px){.hero-terminal .tap-hack{display:inline-flex}.hero-reveal .ascii-name{font-size:clamp(.35rem,1vw,.52rem)}}
 @media(prefers-reduced-motion:reduce){.hero-terminal .typing-area.glitch{animation:none}}
+@media(max-width:768px){
+  .site-header.menu-open{backdrop-filter:none}
+  .nav-links.open{position:fixed;inset:64px 0 0 0;height:auto;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:24px;overflow-y:auto}
+  .nav-links.open a,.nav-links.open .theme-toggle{display:flex;align-items:center;width:100%;min-height:44px;padding:10px 16px}
+}
