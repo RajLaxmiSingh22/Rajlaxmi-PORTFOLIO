@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rajlaxmisingh22.github.io/Rajlaxmi-PORTFOLIO/sitemap.xml
