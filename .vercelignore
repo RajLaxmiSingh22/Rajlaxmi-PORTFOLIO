@@ -1,0 +1,8 @@
+.env
+.env.*
+node_modules/
+.git/
+.vercel/
+PORTFOLIO_BUILD_BRIEF.md
+content/
+assets/rajlaxmi_resume.pdf

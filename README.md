@@ -17,7 +17,7 @@ Set `SMTP_PASSWORD` in `.env` to a Gmail app password, then start the site:
 npm start
 ```
 
-Open [http://localhost:4173](http://localhost:4173). Run the contact API tests with:
+Open [http://localhost:4173](http://localhost:4173). The local Express server is `dev-server.js`; it serves the static site and `/api/contact`. Run the contact API tests with:
 
 ```sh
 npm test
@@ -35,7 +35,7 @@ Never commit `.env` or publish SMTP credentials.
 
 ### Vercel
 
-Import this repository and use the repository root as the project root. Add these environment variables in the Vercel project settings:
+Import this repository and use the repository root as the project root. [vercel.json](./vercel.json) disables framework detection and serves the repository root as static files, with `api/contact.js` deployed as a serverless function. No build command is needed. Add these environment variables in the Vercel project settings:
 
 ```text
 SMTP_HOST=smtp.gmail.com
