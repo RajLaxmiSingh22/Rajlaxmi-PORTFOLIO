@@ -4,7 +4,7 @@ export const profile = {
   name: "Rajlaxmi Singh",
   handle: "rajlaxmi",
   role: "Backend Software Engineer",
-  stackLine: "Node.js · Express.js · PostgreSQL · MongoDB · React",
+  stackLine: "Node.js · Express.js · PostgreSQL · Redis",
   location: "Chandigarh, India",
   status: "Open to Backend / Full-Stack roles",
   email: "rajlaxmi.rm2@gmail.com",
@@ -17,8 +17,8 @@ export const profile = {
     behance: "https://www.behance.net/rajlaxmisingh1",
   },
   summary:
-    "Backend engineer who builds scalable REST APIs, secure auth and real-time features. " +
-    "I care about the boring-but-critical stuff: caching, idempotent payments, background jobs and DB transactions.",
+    "Backend Software Engineer (Node.js, Express.js, PostgreSQL, MongoDB) who builds scalable REST APIs, secure authentication, " +
+    "real-time features and reliable payment flows using caching, webhooks, background jobs and DB transactions.",
 
   stats: [ // shown as terminal "metrics" in About
     { value: "35%", label: "faster queries via MongoDB aggregation pipelines" },
@@ -32,13 +32,15 @@ export const profile = {
       title: "Backend Engineering Intern",
       company: "Shivaay (7xGrowth)",
       place: "Panchkula, India",
-      period: "Aug 2025 – Feb 2026",
+      period: "Jul 2025 – Feb 2026",
       points: [
-        "Built scalable backend modules for Brands, Stores and Users in a production Node.js/Express codebase, with Nodemailer email workflows and AWS S3 media uploads.",
-        "Implemented JWT auth + RBAC with Passport.js, protecting every sensitive route with least-privilege access.",
-        "Designed MongoDB aggregation pipelines for cart, filters and recommendations, cutting query time by 35%.",
-        "Replaced legacy polling with Socket.io WebSockets for sub-100ms real-time updates.",
-        "Added a Redis cache on high-traffic read endpoints, reducing average DB load by 25%.",
+        "Built Brands, Stores and Users modules in a production Node.js/Express codebase using RESTful API design.",
+        "Implemented JWT auth and RBAC with Passport.js, enforcing least-privilege access on all sensitive routes.",
+        "Designed MongoDB aggregation pipelines for cart, likes and category filters, cutting query time by 35%.",
+        "Replaced legacy polling with Socket.io WebSockets, delivering sub-100ms real-time updates with fewer requests.",
+        "Added a Redis caching layer on high-traffic, read-heavy API endpoints, reducing average database load by 25%.",
+        "Modeled relational data with PostgreSQL and Sequelize ORM, using transactions for multi-step operations.",
+        "Built email notification workflows with Nodemailer and secure media uploads to AWS S3.",
       ],
       tags: ["Node.js", "Express", "MongoDB", "Redis", "Socket.io", "AWS S3", "Passport.js"],
     },
@@ -60,23 +62,24 @@ export const profile = {
       featured: true,
       problem: "Gym owners write diet plans by hand and lose track of payments and members.",
       highlights: [
-        "Separate Owner, Trainer and Client workspaces: memberships, pricing, payments, attendance, diet plans, messaging and reports.",
-        "Layered MVC REST API with Joi validation, Argon2, RBAC and object-level authorization (trainers see only their clients).",
-        "httpOnly cookie tokens, CSRF protection and rate limiting.",
-        "Cashfree payments with server-side verification, signed webhooks, DB transactions and a daily reconciliation job, so no payment is lost if a member closes the tab mid-checkout.",
-        "Google Gemini drafts course-specific diet plans; trainers approve them before clients see them.",
+        "Built Owner, Trainer and Client workspaces for memberships, payments, attendance, diet plans and chat.",
+        "Designed an MVC REST API with Joi, Argon2, RBAC, object-level authorization, CSRF tokens and rate limits.",
+        "Integrated Cashfree with signed webhooks, DB transactions and daily reconciliation, so no payment is lost.",
+        "Built scheduled jobs that expire memberships and email renewal reminders 7 days and 1 day ahead.",
+        "Used Google Gemini to draft diet plans that are schema-validated and trainer-approved before release.",
+        "Added owner analytics and XLSX exports (payments, GST, dues) with ExcelJS, plus versioned SQL migrations.",
+        "Set up GitHub Actions CI/CD to run Jest tests on each push and auto-deploy to Vercel.",
       ],
-      stack: ["React 19", "Node.js", "Express 5", "PostgreSQL", "Sequelize", "Cashfree", "Gemini API", "Vercel"],
+      stack: ["React 19", "Node.js", "Express 5", "PostgreSQL (Neon)", "Sequelize", "Cashfree", "Gemini API", "ExcelJS", "GitHub Actions", "Vercel"],
       live: "https://fitconsole.vercel.app",
       repo: "",
     },
     {
       name: "Expense Tracker",
-      tagline: "Premium expense management app",
+      tagline: "Expense management app",
       highlights: [
-        "REST API with JWT + bcrypt for expense CRUD, pagination and category/date filters.",
-        "Premium features: top-10 spending leaderboard and CSV export to Cloudinary with download history.",
-        "Secure password reset via Nodemailer with one-time links that expire after 1 hour.",
+        "Built a JWT-secured expense API with filters, pagination, a premium leaderboard and CSV export.",
+        "Implemented password reset with one-time links that expire after 1 hour, sent via Nodemailer.",
       ],
       stack: ["Node.js", "Express", "MongoDB", "Mongoose", "JWT", "Cloudinary", "Nodemailer"],
       repo: "https://github.com/RajLaxmiSingh22/Expense-tracker",
@@ -97,12 +100,12 @@ export const profile = {
 
   skills: {
     "Languages": ["JavaScript (ES6+)", "TypeScript", "SQL", "HTML5", "CSS3"],
-    "Backend": ["Node.js", "Express.js", "REST APIs", "Socket.io", "Joi", "node-cron"],
+    "Backend": ["Node.js", "Express.js", "RESTful APIs", "WebSockets (Socket.io)", "Joi", "Job Scheduler (Cron)", "Jest"],
     "Frontend": ["React.js", "Vite", "Tailwind CSS", "Bootstrap"],
-    "Databases": ["PostgreSQL", "MongoDB", "MySQL", "Redis", "Sequelize", "Mongoose"],
-    "Auth & Security": ["JWT", "Argon2", "bcrypt", "Passport.js", "RBAC", "CSRF", "Rate Limiting"],
+    "Databases & ORM": ["PostgreSQL", "MongoDB", "MySQL", "Redis", "Sequelize ORM", "Mongoose"],
+    "Auth & Security": ["JWT", "Argon2", "bcrypt", "Passport.js", "RBAC", "CSRF Protection", "Rate Limiting"],
     "System Design": ["Caching", "Idempotency", "Webhooks", "Background Jobs", "DB Transactions", "Migrations"],
-    "Cloud & Tools": ["AWS EC2", "AWS S3", "Git", "Postman", "Vercel", "Cashfree", "Gemini API", "ExcelJS"],
+    "Cloud & Tools": ["AWS EC2", "AWS S3", "Docker", "Git", "GitHub Actions (CI/CD)", "Postman", "Vercel", "Cashfree", "Gemini API", "ExcelJS"],
   },
 
   education: {
