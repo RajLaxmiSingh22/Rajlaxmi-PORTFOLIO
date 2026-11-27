@@ -11,7 +11,7 @@ const validPayload = {
   email: "recruiter@example.com",
   subject: "Job opportunity",
   message: "I would like to discuss a backend engineering role.",
-  botcheck: ""
+  company_site: ""
 };
 
 test("rejects invalid form data without sending email", async () => {
@@ -25,9 +25,9 @@ test("rejects invalid form data without sending email", async () => {
   assert.equal(sent, false);
 });
 
-test("honeypot submissions succeed without sending email", async () => {
+test("filled honeypot submissions succeed without sending email", async () => {
   let sent = false;
-  const result = await handleContact({ ...validPayload, botcheck: "spam" }, {
+  const result = await handleContact({ ...validPayload, company_site: "spam" }, {
     env,
     sendMail: async () => { sent = true; }
   });

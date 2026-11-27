@@ -114,7 +114,9 @@
       <p class="contact-sub">Hiring for a backend or full-stack role, or have a project in mind? My inbox is open.</p>
       <div class="contact-layout">
         <form id="contactForm" class="contact-form" novalidate>
-          <input type="text" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="hp" aria-hidden="true" style="display:none">
+            <label>Leave this empty<input type="text" name="company_site" tabindex="-1" autocomplete="off"></label>
+          </div>
           <label>Name<input name="name" autocomplete="name" required></label><span class="field-error" data-error="name"></span>
           <label>Email<input name="email" type="email" autocomplete="email" required></label><span class="field-error" data-error="email"></span>
           <label>What's this about?<select name="subject"><option>Job opportunity</option><option>Freelance project</option><option>Collaboration</option><option>Just saying hi</option></select></label>

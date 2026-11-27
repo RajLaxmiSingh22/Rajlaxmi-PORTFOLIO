@@ -17,17 +17,27 @@ function validate() {
   document.querySelector('[data-error="name"]').textContent = name ? "" : "error: name is required";
   document.querySelector('[data-error="email"]').textContent = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "" : "error: email format invalid";
   document.querySelector('[data-error="message"]').textContent = message.length >= 20 ? "" : "error: message must be at least 20 characters";
-  return name && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && message.length >= 20;
+  return Boolean(name && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && message.length >= 20);
 }
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
-  if (!validate()) return;
-  if (form.elements.botcheck.value) return;
+  if (!validate()) {
+    status.style.color = "var(--red)";
+    status.textContent = "✖ Please correct the highlighted fields.";
+    return;
+  }
+  if (form.elements.company_site.value.trim()) {
+    status.style.color = "var(--green-dim)";
+    status.textContent = "✔ Message delivered. I'll reply within 24–48 hours.";
+    form.reset();
+    return;
+  }
   const subject = form.elements.subject.value;
   const body = `${form.elements.message.value.trim()}\n\n— ${form.elements.name.value.trim()} (${form.elements.email.value.trim()})`;
   submit.disabled = true; submit.textContent = "[ ⠋ ] sending...";
-  status.textContent = "";
+  status.style.color = "var(--muted)";
+  status.textContent = "Sending your message…";
   try {
     const response = await fetch("/api/contact", {
       method: "POST",
@@ -37,7 +47,7 @@ form.addEventListener("submit", async (event) => {
         email: form.elements.email.value,
         subject,
         message: form.elements.message.value,
-        botcheck: form.elements.botcheck.value
+        company_site: form.elements.company_site.value
       })
     });
     const data = await response.json();
