@@ -83,3 +83,12 @@ body.light .palette{background:rgba(18,30,20,.36)}
 body.light .code-keyword{color:#7b3fa0}
 body.light .code-string{color:#006b8e}
 body.light .code-comment{color:#526657}
+.hero-terminal .tap-hack{display:none}
+.hero-terminal .typing-area.glitch{animation:typing-glitch .35s steps(2) both}
+@keyframes typing-glitch{25%{transform:translateX(-4px);opacity:.2}50%{transform:translateX(4px);opacity:.7}75%{transform:translateX(-2px);opacity:.1}}
+.hero-reveal[hidden]{display:none}
+.hero-reveal .ascii-name{display:block;max-width:100%;margin:0 auto;overflow:hidden;font-size:clamp(.35rem,.5vw,.45rem);line-height:1.05;white-space:pre}
+.hero-reveal .tagline{overflow-wrap:anywhere}
+.hero-terminal .tap-hack[hidden]{display:none!important}
+@media(max-width:768px){.hero-terminal .tap-hack{display:inline-flex}.hero-reveal .ascii-name{font-size:clamp(.35rem,1vw,.52rem)}}
+@media(prefers-reduced-motion:reduce){.hero-terminal .typing-area.glitch{animation:none}}

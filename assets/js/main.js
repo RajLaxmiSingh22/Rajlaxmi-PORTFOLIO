@@ -1,7 +1,9 @@
 import { profile } from "../data/profile.js";
+import { initNavigation } from "./navigation.js";
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+initNavigation();
 
 const escapeHTML = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;" }[char]));
 
@@ -87,43 +89,6 @@ const activeObserver = new IntersectionObserver((entries) => entries.forEach((en
   if (entry.isIntersecting) navLinks.forEach((link) => link.classList.toggle("active", link.getAttribute("href") === `#${entry.target.id}`));
 }), { rootMargin: "-30% 0px -60%", threshold: 0 });
 sections.forEach((section) => activeObserver.observe(section));
-
-const menuToggle = $(".menu-toggle");
-const navMenu = $(".nav-links");
-function closeMenu() { navMenu.classList.remove("open"); menuToggle.setAttribute("aria-expanded", "false"); }
-menuToggle.addEventListener("click", () => {
-  const open = navMenu.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(open));
-  if (open) $("a", navMenu)?.focus();
-});
-navMenu.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") { closeMenu(); menuToggle.focus(); }
-  if (event.key === "Tab") {
-    const items = $$("a,button", navMenu);
-    if (event.shiftKey && document.activeElement === items[0]) { event.preventDefault(); items.at(-1).focus(); }
-    else if (!event.shiftKey && document.activeElement === items.at(-1)) { event.preventEvent?.(); event.preventDefault(); items[0].focus(); }
-  }
-});
-$$(".nav-links a").forEach((link) => link.addEventListener("click", closeMenu));
-
-function applyTheme(theme) {
-  document.body.classList.toggle("light", theme === "light");
-  try { localStorage.setItem("theme", theme); } catch {}
-  const toggle = $(".theme-toggle");
-  if (toggle) {
-    const targetTheme = theme === "light" ? "dark" : "light";
-    toggle.textContent = theme === "light" ? "☾" : "☀";
-    toggle.setAttribute("aria-label", `Switch to ${targetTheme} theme`);
-    toggle.title = `Switch to ${targetTheme} theme`;
-  }
-}
-let savedTheme = "dark";
-try { savedTheme = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme:light)").matches ? "light" : "dark"); } catch {}
-applyTheme(savedTheme);
-$(".theme-toggle").addEventListener("click", () => {
-  const next = document.body.classList.contains("light") ? "dark" : "light";
-  applyTheme(next); showToast(`theme set to ${next}`);
-});
 
 window.showToast = function showToast(message) {
   const toast = $("#toast"); toast.textContent = message; toast.classList.add("visible");
